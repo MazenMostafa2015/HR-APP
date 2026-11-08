@@ -81,6 +81,14 @@ HR and Admin can filter reports by date, review pending/approved/rejected ratios
 
 The generated Dockerfile builds the Vite client and bundled Express server, honors `PORT`, and serves `/api/health` without authentication. Managed publication uses the committed build configuration. Public publication is intentionally not enabled by default; a checkpoint is safe to preview and review before a separate publication decision.
 
+For a standalone Windows 10 x64 server, run `pnpm server:standalone:dist` to build a single `release/SLL-Consult-ELMS-Server-Setup.exe` containing the Node.js server, local MariaDB database, migrations, and web client. It does not package or modify the Electron desktop app. See the [internal deployment guide](deploy/ELMS%20Internal%20Deployment%20Guide.md) and [standalone installer README](deploy/standalone-server/README.md) for OAuth, HTTPS, first-run configuration, and backup requirements.
+
+## Recommended client
+
+The PWA is the recommended client. The Electron desktop client is retained for legacy compatibility only. The `desktop/` folder and desktop build scripts remain available; they are not removed by the PWA conversion.
+
+See [PWA_DEPLOYMENT.md](PWA_DEPLOYMENT.md) for HTTPS/reverse-proxy setup, Caddy root-CA installation, environment settings, and a browser verification checklist.
+
 ## Project files
 
 - `drizzle/schema.ts` — relational schema and status enums.

@@ -2,7 +2,7 @@
   "name": "elms",
   "version": "1.0.0",
   "description": "Internal employee leave management desktop client and server",
-  "author": "ELMS",
+  "author": "Mostafa Zeada",
   "type": "module",
   "main": "desktop/main.cjs",
   "license": "MIT",
@@ -21,7 +21,8 @@
     "desktop:dev": "electron desktop/main.cjs",
     "desktop:dist": "electron-builder --win nsis",
     "desktop:dist:direct": "pnpm build && electron-builder --win --dir && node desktop/build-installer.cjs",
-    "server:prerequisites:dist": "node deploy/build-prerequisites-installer.cjs"
+    "server:prerequisites:dist": "node deploy/build-prerequisites-installer.cjs",
+    "server:standalone:dist": "node deploy/standalone-server/build-setup.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.693.0",

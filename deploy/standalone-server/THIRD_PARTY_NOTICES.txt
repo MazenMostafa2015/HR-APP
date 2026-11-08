@@ -1,0 +1,17 @@
+SLL-Consult ELMS Server Setup — third-party notices
+
+This installer is an aggregate distribution containing open-source components. The ELMS application source is licensed under the MIT License; its full notice is installed at licenses/ELMS-MIT-LICENSE.txt.
+
+MariaDB Server 11.8.9
+MariaDB Server is distributed under GNU General Public License version 2 (GPL-2.0). The official MariaDB 11.8.9 Windows x64 ZIP distribution is unpacked without modifying its upstream binaries, and the matching MariaDB 11.8.9 source archive is embedded in this setup and installed at licenses/mariadb-11.8.9.tar.gz. Official release entry: https://downloads.mariadb.org/rest-api/mariadb/11.8.9. Windows ZIP SHA-256: 830c46727d9278eae212ae3eca44eeb9e71b2a68704e95f344a64fba7b1963f5. Source archive SHA-256: 2e015b7e91004142eda8b3a20d3ceb875cf2ae55e72603e7222cd497d4e56fc6. The MariaDB licensing FAQ is at https://mariadb.com/docs/general-resources/community/community/faq/licensing-questions/licensing-faq. MariaDB's original license and notice files are preserved when present in the upstream distribution.
+
+Node.js 22.23.4
+Node.js is distributed under the MIT license, with additional third-party notices as provided by the upstream Node.js distribution. The Windows x64 runtime is from https://nodejs.org/dist/v22.23.4/node-v22.23.4-win-x64.zip. Its official SHA-256 is cbc74b5e0982c9dbb41525fd8fb5dcd32fbee237863f7829072f4639a1ce5f20. The upstream LICENSE and README files are preserved beside node.exe.
+
+WinSW 2.12.0
+WinSW is distributed under the MIT license. It is used to run the bundled database and Node processes as Windows services. The upstream project and release are https://github.com/winsw/winsw and https://github.com/winsw/winsw/releases/tag/v2.12.0. Its license text is included as licenses/WinSW-LICENSE.txt.
+
+ELMS JavaScript dependencies
+The server bundle includes the project's npm production dependencies. Their original package license declarations are available in package metadata in the public HR-APP source repository. This installer does not contain the Electron desktop application.
+
+This notice is informational and is not legal advice. Organizations that redistribute the installer should review the included license texts and their distribution obligations.
