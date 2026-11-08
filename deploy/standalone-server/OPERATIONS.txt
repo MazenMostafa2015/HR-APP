@@ -1,0 +1,12 @@
+SLL-Consult ELMS Server — operations
+
+Configuration and data: %ProgramData%\SLL-Consult\ELMS
+Application service: SLLConsultELMSServer
+Database service: SLLConsultELMSDatabase
+App port: TCP 3000 (change PORT in .env and reinstall/update the firewall rule if changed)
+Database port: TCP 3307, bound to 127.0.0.1 only
+Health endpoint: http://127.0.0.1:3000/api/health
+
+Before first employee sign-in, configure MANUS_PROJECT_ID, MANUS_OAUTH_API_URL, MANUS_OAUTH_PORTAL_URL, and OWNER_OPEN_ID in .env. Keep COOKIE_SECURE=true and use an HTTPS reverse proxy. Then restart the SLLConsultELMSServer service.
+
+Back up the database, .env, and storage directory together. The uninstaller removes services but deliberately retains all user data. The installer is unsigned and may trigger a SmartScreen warning.

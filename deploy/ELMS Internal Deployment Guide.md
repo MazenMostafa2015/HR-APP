@@ -1,11 +1,26 @@
 # ELMS Internal Deployment Guide
 
+## Standalone Windows server installer
+
+For a Windows 10 x64 server, build and run the single-file server setup with administrator rights:
+
+```powershell
+node deploy/standalone-server/build-setup.mjs
+release\SLL-Consult-ELMS-Server-Setup.exe
+```
+
+The setup includes the Node.js API/web server, the built ELMS web client, a private local MariaDB database, migrations, and Windows service registration. It does not include or modify the Electron desktop client. It creates the `SLLConsultELMSDatabase` and `SLLConsultELMSServer` services, applies database migrations, and installs only baseline departments and leave types. It does not create demo users or leave requests. MariaDB is bound to `127.0.0.1`; the application listens on TCP 3000, which is opened only for the local subnet on Domain/Private firewall profiles.
+
+After installation, set `MANUS_PROJECT_ID`, `MANUS_OAUTH_API_URL`, `MANUS_OAUTH_PORTAL_URL`, and the first administrator’s exact `OWNER_OPEN_ID` in `C:\ProgramData\SLL-Consult\ELMS\.env`. The installer generates the database password and `MANUS_JWT_SECRET`. Keep `COOKIE_SECURE=true`, put the server behind an HTTPS reverse proxy before employee sign-in, and configure the unchanged Electron client to use the approved HTTPS server URL. Back up `.env`, the local database, and `storage` together. Uninstalling removes the services but preserves that data directory.
+
+The builder downloads official Windows x64 Node.js and MariaDB distributions and verifies the published SHA-256 checksums. It embeds MariaDB’s corresponding source archive and license notices in the installer. The resulting `SLL-Consult-ELMS-Server-Setup.exe` is unsigned until the organization applies its code-signing certificate. A product-specific filename is used instead of generic `setup.exe` to avoid a Windows compatibility-shim DLL injection risk. See [the standalone-server README](standalone-server/README.md) for build requirements and first-run details.
+
 This deployment has two parts:
 
-1. **Central internal server:** Node.js application, MySQL database, authentication integration, attachment storage, SMTP, and the approval workflow.
+1. **Central internal server:** Node.js application, MySQL-compatible database, authentication integration, attachment storage, SMTP, and the approval workflow.
 2. **Employee Windows client:** `ELMS-Desktop-Setup.exe`, a thin desktop shell that connects to the central server. It contains no database and no local server.
 
-## 1. Server prerequisites
+## Manual source deployment prerequisites
 
 Use a Windows Server 2022+ or a Linux server managed by IT. The server needs:
 
